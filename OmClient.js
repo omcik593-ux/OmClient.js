@@ -53,3 +53,81 @@ function procCmd(command) {
         clientMessage("§fMinecraft PE: 1.1.5");
     }
 }
+
+var ctx = null;
+var menuLayout = null;
+
+function showOMMenu() {
+    ctx = com.mojang.minecraftpe.MainActivity.currentMainActivity.get();
+
+    ctx.runOnUiThread(new java.lang.Runnable({
+        run: function() {
+            try {
+                var layout = new android.widget.LinearLayout(ctx);
+                layout.setOrientation(1);
+                layout.setPadding(20, 20, 20, 20);
+                layout.setBackgroundColor(
+                    android.graphics.Color.rgb(25, 25, 35)
+                );
+
+                var title = new android.widget.TextView(ctx);
+                title.setText("OM CLIENT");
+                title.setTextColor(android.graphics.Color.CYAN);
+                title.setTextSize(25);
+                layout.addView(title);
+
+                var version = new android.widget.TextView(ctx);
+                version.setText("Minecraft PE 1.1.5 | v2.0");
+                version.setTextColor(android.graphics.Color.WHITE);
+                layout.addView(version);
+
+                function addButton(name, callback) {
+                    var btn = new android.widget.Button(ctx);
+                    btn.setText(name);
+                    btn.setOnClickListener(
+                        new android.view.View.OnClickListener({
+                            onClick: callback
+                        })
+                    );
+                    layout.addView(btn);
+                }
+
+                addButton("HUD: ON/OFF", function() {
+                    showHUD = !showHUD;
+                    clientMessage("HUD: " + showHUD);
+                });
+
+                addButton("Координаты: ON/OFF", function() {
+                    features.coordinates =
+                        !features.coordinates;
+                    clientMessage("Coordinates: " +
+                        features.coordinates);
+                });
+
+                addButton("Закрыть", function() {
+                    ctx.runOnUiThread(new java.lang.Runnable({
+                        run: function() {
+                            if (menuLayout != null) {
+                                ctx.removeView(menuLayout);
+                                menuLayout = null;
+                            }
+                        }
+                    }));
+                });
+
+                menuLayout = layout;
+
+                var params = new android.view.WindowManager.LayoutParams(
+                    -2, -2, 2, 8, -3
+                );
+
+                ctx.getWindow().getDecorView().addView(
+                    menuLayout, params
+                );
+
+            } catch(e) {
+                clientMessage("OM ERROR: " + e);
+            }
+        }
+    }));
+}
