@@ -131,3 +131,6 @@ function showOMMenu() {
         }
     }));
 }
+if (command == "om") {
+    showOMMenu();
+}
