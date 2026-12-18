@@ -134,3 +134,55 @@ function showOMMenu() {
 if (command == "om") {
     showOMMenu();
 }
+var omButton = null;
+
+function showOMButton() {
+    ctx = com.mojang.minecraftpe.MainActivity
+        .currentMainActivity.get();
+
+    ctx.runOnUiThread(new java.lang.Runnable({
+        run: function() {
+            try {
+                if (omButton != null) return;
+
+                omButton = new android.widget.Button(ctx);
+                omButton.setText("OM");
+                omButton.setTextColor(
+                    android.graphics.Color.WHITE
+                );
+                omButton.setBackgroundColor(
+                    android.graphics.Color.rgb(0, 150, 220)
+                );
+
+                omButton.setOnClickListener(
+                    new android.view.View.OnClickListener({
+                        onClick: function() {
+                            showOMMenu();
+                        }
+                    })
+                );
+
+                var params =
+                    new android.widget.FrameLayout.LayoutParams(
+                        120, 65
+                    );
+
+                params.gravity =
+                    android.view.Gravity.RIGHT |
+                    android.view.Gravity.CENTER_VERTICAL;
+
+                ctx.getWindow().getDecorView().addView(
+                    omButton, params
+                );
+
+            } catch(e) {
+                clientMessage("OM BUTTON ERROR: " + e);
+            }
+        }
+    }));
+}
+
+function newLevel() {
+    clientMessage("§b§lOM CLIENT §fзапущен!");
+    showOMButton();
+}
